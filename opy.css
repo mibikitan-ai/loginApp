@@ -1,0 +1,230 @@
+/* ==========================================================================
+   1. Variables & Resets
+   ========================================================================== */
+:root {
+    --bg-outer: #769760;
+    --bg-inner: #ebede4;
+    --text-dark: #2c3e23;
+    --text-muted: #7a8a71;
+    --input-bg: #e2e5da;
+    --input-bg-focus: #f4f6f0;
+    --primary-green: #59733a;
+    --border-color: #cbd0c0;
+    --font-main: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-outer);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ==========================================================================
+   2. Main Layout Container
+   ========================================================================== */
+.signup-container {
+    display: flex;
+    width: 100%;
+    max-width: 960px;
+    height: 580px;
+    background-color: var(--bg-inner);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================================================
+   3. Left Side (Image & Overlapping Text)
+   ========================================================================== */
+.image-side {
+    flex: 1;
+    background-image: url('https://images.unsplash.com/photo-1545167622-3a6ac756afa4?q=80&w=1000&auto=format&fit=crop'); /* Dense green leaves placeholder */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* The magic wrapper that lets text split across the border */
+.vertical-text-wrapper {
+    position: absolute;
+    right: -45px; /* Pulls half the text into the right panel */
+    z-index: 10;
+    pointer-events: none; /* Keeps inputs clickable beneath the overlap */
+}
+
+.vertical-text {
+    font-size: 5.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    
+    /* Mix blend mode creates the unique dual-color look against dark leaves/light bg */
+    mix-blend-mode: difference;
+    color: #e5e9de; 
+}
+
+/* ==========================================================================
+   4. Right Side (Form Elements)
+   ========================================================================== */
+.form-side {
+    flex: 1.12; /* Slightly wider than the image side */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 50px 40px 75px; /* Extra left padding to clear the vertical text */
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 380px;
+}
+
+.form-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* Input Styling */
+.form-row {
+    display: flex;
+    gap: 12px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+    width: 100%;
+}
+
+.input-group label {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.input-group input {
+    background-color: var(--input-bg);
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    color: var(--text-dark);
+    font-family: var(--font-main);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+/* Specific styling for the active/focused style field (Password in mock) */
+.input-group.focus-style input,
+.input-group input:focus {
+    background-color: var(--input-bg-focus);
+    border-color: var(--border-color);
+}
+
+/* Buttons Styling */
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.button-group button {
+    flex: 1;
+    padding: 11px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-main);
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-green);
+    color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover {
+    background-color: #495e2f;
+}
+
+.btn-secondary {
+    background-color: #e0e3d7;
+    color: #6b7764;
+}
+
+.btn-secondary:hover {
+    background-color: #d1d5c8;
+}
+
+/* Footer Link */
+.login-redirect {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 25px;
+}
+
+.login-redirect a {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 3px;
+}
+
+.login-redirect a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   5. Responsiveness
+   ========================================================================== */
+@media (max-width: 768px) {
+    .signup-container {
+        flex-direction: column;
+        height: auto;
+        max-width: 450px;
+    }
+    
+    .image-side {
+        height: 180px;
+        justify-content: center;
+    }
+
+    .vertical-text-wrapper {
+        right: auto;
+        bottom: -30px;
+    }
+
+    .vertical-text {
+        writing-mode: horizontal-tb;
+        transform: none;
+        font-size: 3.5rem;
+    }
+
+    .form-side {
+        padding: 50px 30px 40px 30px;
+    }
+}
